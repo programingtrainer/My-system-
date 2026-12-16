@@ -1,107 +1,106 @@
-// بيانات المنتجات لتجنب القوائم الفارغة
-const products = [
-    { id: 1, name: 'كورس برمجة متقدم', price: 500 },
-    { id: 2, name: 'دورة تصميم واجهات', price: 300 },
-    { id: 3, name: 'أساسيات قواعد البيانات', price: 400 },
-    { id: 4, name: 'تطوير تطبيقات الويب', price: 600 }
+const menuItems = [
+    { id: 1, name: "ستيك لحم أنجوس فاخر", price: 320, category: "أطباق رئيسية", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=500" },
+    { id: 2, name: "سالمون مشوي بالزبدة والأعشاب", price: 290, category: "أطباق رئيسية", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500" },
+    { id: 3, name: "باستا الترافل والفطر البري", price: 210, category: "مقبلات وبدءات", image: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=500" },
+    { id: 4, name: "شوربة كريمة المشروبت الفاخرة", price: 120, category: "شوربة", image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500" },
+    { id: 5, name: "سلطة بوراتا الإيطالية", price: 160, category: "سلطات", image: "https://images.unsplash.com/photo-1592417817098-8f3d691a4bf5?w=500" },
+    { id: 6, name: "تشيز كيك التوت البري الفاخر", price: 140, category: "حلويات", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500" }
 ];
 
 let cart = [];
 
-// تحميل المنتجات عند فتح الصفحة
-document.addEventListener('DOMContentLoaded', () => {
-    renderProducts();
-    setupEventListeners();
-    updateCartUI();
+document.addEventListener("DOMContentLoaded", () => {
+    displayMenu();
+    document.getElementById("checkout-btn").addEventListener("click", checkout);
 });
 
-// عرض المنتجات في الواجهة
-function renderProducts() {
-    const productList = document.getElementById('product-list');
-    if (!productList) return;
-    productList.innerHTML = '';
-
-    products.forEach(product => {
-        const col = document.createElement('div');
-        col.className = 'col-md-4 mb-3';
-        col.innerHTML = `
-            <div class="card h-100 shadow-sm">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">${product.name}</h5>
-                    <p class="card-text">السعر: ${product.price} ج.م</p>
-                    <button class="btn btn-primary mt-auto add-to-cart" data-id="${product.id}">إضافة للعربة</button>
-                </div>
+function displayMenu() {
+    const menuGrid = document.getElementById("menu-grid");
+    menuGrid.innerHTML = menuItems.map(item => `
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg hover:border-amber-500/50 transition duration-300 flex flex-col">
+            <div class="h-48 overflow-hidden relative">
+                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 text-xs px-3 py-1 rounded-full font-semibold border border-amber-500/30">${item.category}</span>
             </div>
-        `;
-        productList.appendChild(col);
-    });
+            <div class="p-5 flex flex-col flex-grow justify-between">
+                <div>
+                    <h3 class="font-bold text-lg text-white mb-2">${item.name}</h3>
+                    <p class="text-amber-400 font-black text-lg mb-4">${item.price} ج.م</p>
+                </div>
+                <button onclick="addToCart(${item.id})" class="w-full bg-slate-700 hover:bg-amber-500 hover:text-slate-900 text-slate-200 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                </button>
+            </div>
+        </div>
+    `).join('');
 }
 
-// تفعيل الأزرار والتفاعلات
-function setupEventListeners() {
-    const productList = document.getElementById('product-list');
-    if (productList) {
-        productList.addEventListener('click', (e) => {
-            if (e.target && e.target.classList.contains('add-to-cart')) {
-                const productId = parseInt(e.target.getAttribute('data-id'));
-                addToCart(productId);
-            }
-        });
-    }
-
-    const checkoutBtn = document.getElementById('checkout-btn');
-    if (checkoutBtn) {
-        checkoutBtn.addEventListener('click', () => {
-            if (cart.length === 0) {
-                alert('عربة التسوق فارغة!');
-                return;
-            }
-            alert('تم إتمام الطلب بنجاح!');
-            cart = [];
-            updateCartUI();
-        });
-    }
-}
-
-// إضافة منتج للسلة
-function addToCart(productId) {
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
-    
-    const cartItem = cart.find(item => item.id === productId);
-    if (cartItem) {
-        cartItem.quantity += 1;
+function addToCart(id) {
+    const item = menuItems.find(i => i.id === id);
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+        existing.quantity++;
     } else {
-        cart.push({ ...product, quantity: 1 });
+        cart.push({ ...item, quantity: 1 });
     }
-    updateCartUI();
+    updateCart();
 }
 
-// تحديث واجهة السلة
-function updateCartUI() {
-    const cartItemsList = document.getElementById('cart-items');
-    const cartCount = document.getElementById('cart-count');
-    const cartTotal = document.getElementById('cart-total');
+function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCart();
+}
+
+function updateQuantity(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+            removeFromCart(id);
+        } else {
+            updateCart();
+        }
+    }
+}
+
+function updateCart() {
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartTotalEl = document.getElementById("cart-total");
     
-    if (!cartItemsList) return;
-
-    cartItemsList.innerHTML = '';
-    let total = 0;
-    let count = 0;
-
+    const totalCount = cart.reduce((sum, i) => sum + i.quantity, 0);
+    const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+    
+    cartCountEl.textContent = totalCount;
+    cartTotalEl.textContent = `${totalPrice.toFixed(2)} ج.م`;
+    
     if (cart.length === 0) {
-        cartItemsList.innerHTML = '<li class="list-group-item text-muted">العربة فارغة</li>';
-    } else {
-        cart.forEach(item => {
-            total += item.price * item.quantity;
-            count += item.quantity;
-            const li = document.createElement('li');
-            li.className = 'list-group-item d-flex justify-content-between align-items-center';
-            li.innerHTML = `${item.name} (${item.quantity}) <span>${item.price * item.quantity} ج.م</span>`;
-            cartItemsList.appendChild(li);
-        });
+        cartItemsEl.innerHTML = `<p class="text-slate-400 text-center py-6 text-sm">السلة فارغة حالياً، اختر أطباقك المفضلة</p>`;
+        return;
     }
+    
+    cartItemsEl.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between bg-slate-900/60 p-3 rounded-xl border border-slate-700/60">
+            <div class="flex-1">
+                <h4 class="font-bold text-sm text-white">${item.name}</h4>
+                <p class="text-xs text-amber-400 mt-0.5">${item.price} ج.م</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 bg-slate-800 text-amber-400 rounded-lg font-bold hover:bg-slate-700 flex items-center justify-center">-</button>
+                <span class="text-sm font-bold w-5 text-center">${item.quantity}</span>
+                <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 bg-slate-800 text-amber-400 rounded-lg font-bold hover:bg-slate-700 flex items-center justify-center">+</button>
+                <button onclick="removeFromCart(${item.id})" class="text-rose-400 hover:text-rose-300 ml-1 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            </div>
+        </div>
+    `).join('');
+}
 
-    if (cartCount) cartCount.textContent = count;
-    if (cartTotal) cartTotal.textContent = total;
+function checkout() {
+    if (cart.length === 0) {
+        alert("السلة فارغة! يرجى إضافة بعض الأطباق أولاً.");
+        return;
+    }
+    alert("تم تأكيد طلبك بنجاح! شكراً لاختيارك مطعم النكهة الراقية.");
+    cart = [];
+    updateCart();
 }
