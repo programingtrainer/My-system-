@@ -3,82 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجري - نظام السلة وإتمام الطلب</title>
+    <title>متجرنا الاحترافي - إتمام الطلب</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="header">
-        <h1>متجري الإلكتروني</h1>
-        <button id="cart-btn" class="cart-btn">🛒 السلة (<span id="cart-count">0</span>)</button>
+    <header class="site-header">
+        <div class="container">
+            <h1>متجرنا الاحترافي</h1>
+            <button id="cart-btn" class="cart-btn">السلة (<span id="cart-count">0</span>)</button>
+        </div>
     </header>
-
     <main class="container">
-        <section class="controls">
-            <button id="add-item-btn" class="btn-primary">إضافة صنف جديد</button>
+        <section class="products-section">
+            <h2>منتجاتنا المميزة</h2>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be injected via JS -->
+            </div>
         </section>
-        <section id="products-grid" class="products-grid">
-            <!-- سيتم تعبئة الأصناف ديناميكياً -->
-        </section>
-    </main>
-
-    <!-- درج السلة -->
-    <div id="cart-drawer" class="cart-drawer">
-        <div class="drawer-header">
-            <h2>سلة المشتريات</h2>
-            <button id="close-cart" class="close-btn">&times;</button>
-        </div>
-        <div id="cart-items" class="cart-items">
-            <!-- عناصر السلة -->
-        </div>
-        <div class="drawer-footer">
-            <div class="total-price">المجموع: <span id="cart-total">0</span> ج.م</div>
-            <button id="checkout-btn" class="btn-success">إتمام الطلب</button>
-        </div>
-    </div>
-
-    <!-- نافذة إتمام الطلب (Checkout Modal) -->
-    <div id="checkout-modal" class="modal">
-        <div class="modal-content">
-            <span id="close-checkout" class="close-btn">&times;</span>
-            <h2>إتمام الطلب</h2>
+        <section id="checkout-section" class="checkout-section">
+            <h2>إتمام الطلب (Checkout)</h2>
             <form id="checkout-form">
                 <div class="form-group">
-                    <label for="name">الاسم الكامل:</label>
-                    <input type="text" id="name" required>
+                    <label for="fullname">الاسم الكامل</label>
+                    <input type="text" id="fullname" required>
                 </div>
                 <div class="form-group">
-                    <label for="phone">رقم الهاتف:</label>
+                    <label for="address">عنوان الشحن</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
                     <input type="tel" id="phone" required>
                 </div>
-                <div class="form-group">
-                    <label for="address">عنوان التوصيل:</label>
-                    <textarea id="address" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="payment">طريقة الدفع:</label>
-                    <select id="payment">
-                        <option value="cash">الدفع عند الاستلام</option>
-                        <option value="card">بطاقة ائتمان</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-success">تأكيد الطلب</button>
+                <button type="submit" class="submit-btn">تأكيد الطلب</button>
             </form>
-        </div>
-    </div>
-
-    <!-- نافذة إضافة صنف -->
-    <div id="add-modal" class="modal">
-        <div class="modal-content">
-            <span id="close-add" class="close-btn">&times;</span>
-            <h2>إضافة صنف جديد</h2>
-            <form id="add-form">
-                <input type="text" id="new-name" placeholder="اسم الصنف" required>
-                <input type="number" id="new-price" placeholder="السعر" required>
-                <button type="submit" class="btn-primary">حفظ</button>
-            </form>
-        </div>
-    </div>
-
+        </section>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>
