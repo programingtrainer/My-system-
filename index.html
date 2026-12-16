@@ -3,291 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مطعم النخبة - قائمة الطعام</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #c5a059;
-            --primary-dark: #a3813c;
-            --dark: #1a1a1a;
-            --light: #f9f9f9;
-            --white: #ffffff;
-            --gray: #777777;
-            --shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
-        header {
-            background-color: var(--dark);
-            color: var(--white);
-            padding: 2rem 1rem;
-            text-align: center;
-            border-bottom: 4px solid var(--primary);
-            position: relative;
-        }
-        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary); }
-        header p { color: #ccc; font-size: 1.1rem; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .actions-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .header-btns {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-        .btn-add, .cart-btn {
-            background-color: var(--primary);
-            color: var(--white);
-            border: none;
-            padding: 0.8rem 1.5rem;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-        }
-        .btn-add:hover, .cart-btn:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
-        .cart-btn { background-color: #2c3e50; position: relative; }
-        .cart-badge {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: #e74c3c;
-            color: white;
-            border-radius: 50%;
-            padding: 2px 7px;
-            font-size: 0.8rem;
-        }
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 2rem;
-        }
-        .menu-card {
-            background: var(--white);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-        .menu-card:hover { transform: translateY(-5px); }
-        .menu-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-        .menu-info {
-            padding: 1.2rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            justify-content: space-between;
-        }
-        .menu-info h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
-        .menu-info .price { font-size: 1.1rem; color: var(--primary); font-weight: bold; margin-bottom: 1rem; }
-        .btn-add-cart {
-            background-color: var(--dark);
-            color: var(--white);
-            border: none;
-            padding: 0.6rem 1rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
-        .btn-add-cart:hover { background-color: var(--primary); }
-        
-        /* Modal Styling */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 1rem;
-        }
-        .modal.active { display: flex; }
-        .modal-content {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            position: relative;
-        }
-        .modal-content h2 { margin-bottom: 1.5rem; color: var(--dark); font-size: 1.5rem; text-align: center; }
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 1rem;
-        }
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-        .btn-submit { background-color: var(--primary); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .btn-cancel { background-color: #ccc; color: var(--dark); border: none; padding: 0.7rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .cart-drawer {
-            position: fixed;
-            top: 0;
-            left: -350px;
-            width: 350px;
-            height: 100%;
-            background: white;
-            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
-            z-index: 1100;
-            transition: left 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .cart-drawer.active { left: 0; }
-        .cart-header {
-            background: var(--dark);
-            color: white;
-            padding: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .cart-body {
-            padding: 1.5rem;
-            flex-grow: 1;
-            overflow-y: auto;
-        }
-        .cart-footer {
-            padding: 1.5rem;
-            border-top: 1px solid #ddd;
-            background: #f9f9f9;
-        }
-        .cart-item-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 0.5rem;
-        }
-    </style>
+    <title>متجري - نظام السلة وإتمام الطلب</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>مطعم النخبة</h1>
-        <p>تذوق أروع الأطباق الشرقية والغربية المتاحة خصيصاً لك</p>
+    <header class="header">
+        <h1>متجري الإلكتروني</h1>
+        <button id="cart-btn" class="cart-btn">🛒 السلة (<span id="cart-count">0</span>)</button>
     </header>
 
-    <div class="container">
-        <div class="actions-bar">
-            <h2>قائمة الطعام المميزة</h2>
-            <div class="header-btns">
-                <button class="cart-btn" id="openCartBtn">
-                    <i class="fa-solid fa-shopping-cart"></i> سلة المشتريات
-                    <span class="cart-badge" id="cartCount">0</span>
-                </button>
-                <button class="btn-add" id="openModalBtn"><i class="fa-solid fa-plus"></i> إضافة صنف جديد</button>
-            </div>
-        </div>
+    <main class="container">
+        <section class="controls">
+            <button id="add-item-btn" class="btn-primary">إضافة صنف جديد</button>
+        </section>
+        <section id="products-grid" class="products-grid">
+            <!-- سيتم تعبئة الأصناف ديناميكياً -->
+        </section>
+    </main>
 
-        <div class="menu-grid" id="menuGrid">
-            <!-- سيتم تعبئة الأصناف برمجياً -->
+    <!-- درج السلة -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="drawer-header">
+            <h2>سلة المشتريات</h2>
+            <button id="close-cart" class="close-btn">&times;</button>
         </div>
-    </div>
-
-    <!-- نافذة إضافة صنف Modal -->
-    <div class="modal" id="itemModal">
-        <div class="modal-content">
-            <h2>إضافة صنف جديد للقائمة</h2>
-            <form id="addItemForm">
-                <div class="form-group">
-                    <label for="imageUrl">رابط الصورة</label>
-                    <input type="url" id="imageUrl" required placeholder="https://example.com/image.jpg">
-                </div>
-                <div class="form-group">
-                    <label for="itemName">اسم الصنف</label>
-                    <input type="text" id="itemName" required placeholder="مثال: ستيك لحم خاص">
-                </div>
-                <div class="form-group">
-                    <label for="itemPrice">سعر الصنف (ريال)</label>
-                    <input type="number" id="itemPrice" step="0.01" required placeholder="مثال: 75">
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn-cancel" id="closeModalBtn">إلغاء</button>
-                    <button type="submit" class="btn-submit">حفظ الصنف</button>
-                </div>
-            </form>
+        <div id="cart-items" class="cart-items">
+            <!-- عناصر السلة -->
+        </div>
+        <div class="drawer-footer">
+            <div class="total-price">المجموع: <span id="cart-total">0</span> ج.م</div>
+            <button id="checkout-btn" class="btn-success">إتمام الطلب</button>
         </div>
     </div>
 
-    <!-- نافذة إتمام الطلب Checkout Modal -->
-    <div class="modal" id="checkoutModal">
+    <!-- نافذة إتمام الطلب (Checkout Modal) -->
+    <div id="checkout-modal" class="modal">
         <div class="modal-content">
+            <span id="close-checkout" class="close-btn">&times;</span>
             <h2>إتمام الطلب</h2>
-            <form id="checkoutForm">
+            <form id="checkout-form">
                 <div class="form-group">
-                    <label for="customerName">الاسم الكامل</label>
-                    <input type="text" id="customerName" required placeholder="أدخل اسمك الكريم">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" required>
                 </div>
                 <div class="form-group">
-                    <label for="customerPhone">رقم الجوال</label>
-                    <input type="tel" id="customerPhone" required placeholder="05xxxxxxxx">
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" required>
                 </div>
                 <div class="form-group">
-                    <label for="customerAddress">عنوان التوصيل</label>
-                    <textarea id="customerAddress" rows="3" required placeholder="المدينة، الحي، الشارع، رقم المبنى..."></textarea>
+                    <label for="address">عنوان التوصيل:</label>
+                    <textarea id="address" required></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="paymentMethod">طريقة الدفع</label>
-                    <select id="paymentMethod">
-                        <option value="cash">الدفع عند الاستلام (كاش)</option>
-                        <option value="card">بطاقة ائتمانية / شبكة</option>
+                    <label for="payment">طريقة الدفع:</label>
+                    <select id="payment">
+                        <option value="cash">الدفع عند الاستلام</option>
+                        <option value="card">بطاقة ائتمان</option>
                     </select>
                 </div>
-                <div style="margin: 1rem 0; font-weight: bold; text-align: center; color: var(--primary);" id="checkoutTotalDisplay">
-                    الإجمالي الكلي: 0.00 ريال
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn-cancel" id="closeCheckoutBtn">رجوع</button>
-                    <button type="submit" class="btn-submit">تأكيد الطلب الآن</button>
-                </div>
+                <button type="submit" class="btn-success">تأكيد الطلب</button>
             </form>
         </div>
     </div>
 
-    <!-- قائمة السلة الجانبية -->
-    <div class="cart-drawer" id="cartDrawer">
-        <div class="cart-header">
-            <h3>سلة المشتريات</h3>
-            <button id="closeCartBtn" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="cart-body" id="cartItemsList">
-            <p style="text-align:center; color:#777;">السلة فارغة</p>
-        </div>
-        <div class="cart-footer">
-            <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:bold;">
-                <span>الإجمالي:</span>
-                <span id="cartTotal">0.00 ريال</span>
-            </div>
-            <button class="btn-submit" id="checkoutBtn" style="width:100%; text-align:center;">إتمام الطلب</button>
+    <!-- نافذة إضافة صنف -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-add" class="close-btn">&times;</span>
+            <h2>إضافة صنف جديد</h2>
+            <form id="add-form">
+                <input type="text" id="new-name" placeholder="اسم الصنف" required>
+                <input type="number" id="new-price" placeholder="السعر" required>
+                <button type="submit" class="btn-primary">حفظ</button>
+            </form>
         </div>
     </div>
 
