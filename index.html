@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم النخبة - نظام إدارة الطلبات</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-utensils"></i> مطعم النخبة</a>
+            <nav class="nav-menu">
+                <a href="#menu" class="nav-link">القائمة</a>
+                <a href="#about" class="nav-link">من نحن</a>
+                <a href="#contact" class="nav-link">اتصل بنا</a>
+            </nav>
+            <div class="cart-btn" id="cartToggle">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>أهلاً بك في مطعم النخبة</h1>
+            <p>تلذذ بأشهى الأطباق الشرقية والغربية المحضرة بكل حب وعناية خصيصاً لك.</p>
+            <a href="#menu" class="btn btn-primary">استعرض القائمة</a>
+        </div>
+    </section>
+    <section id="menu" class="menu-section container">
+        <h2 class="section-title">قائمة الطعام</h2>
+        <div class="menu-grid" id="menuGrid">
+            <div class="menu-item">
+                <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                <div class="item-info">
+                    <h3>برجر النخبة الخاص</h3>
+                    <p>لحم بقرى طازج مع جبن شيدر وصوص خاص</p>
+                    <span class="price">120 ج.م</span>
+                    <button class="btn btn-sm btn-primary add-to-cart" data-name="برجر النخبة الخاص" data-price="120">أضف للسلة</button>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img"><i class="fa-solid fa-pizza-slice"></i></div>
+                <div class="item-info">
+                    <h3>بيتزا مارجريتا</h3>
+                    <p>جبن موتزاريلا، صوص طماطم ريحان طازج</p>
+                    <span class="price">95 ج.م</span>
+                    <button class="btn btn-sm btn-primary add-to-cart" data-name="بيتزا مارجريتا" data-price="95">أضف للسلة</button>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                <div class="item-info">
+                    <h3>مندي لحم</h3>
+                    <p>لحم طري مع أرز بسمتي وبهارات عربية أصيلة</p>
+                    <span class="price">180 ج.م</span>
+                    <button class="btn btn-sm btn-primary add-to-cart" data-name="مندي لحم" data-price="180">أضف للسلة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع الكلي:</span>
+                <span id="cartTotal">0.00 ج.م</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="checkoutBtn">إتمام الطلب</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 مطعم النخبة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
