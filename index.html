@@ -9,8 +9,7 @@
         :root {
             --primary: #c5a059;
             --primary-dark: #a3813c;
-            --dark: #1a1a
-1a;
+            --dark: #1a1a1a;
             --light: #f9f9f9;
             --white: #ffffff;
             --gray: #777777;
@@ -24,6 +23,7 @@
             padding: 2rem 1rem;
             text-align: center;
             border-bottom: 4px solid var(--primary);
+            position: relative;
         }
         header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary); }
         header p { color: #ccc; font-size: 1.1rem; }
@@ -36,7 +36,12 @@
             flex-wrap: wrap;
             gap: 1rem;
         }
-        .btn-add {
+        .header-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .btn-add, .cart-btn {
             background-color: var(--primary);
             color: var(--white);
             border: none;
@@ -49,8 +54,20 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            text-decoration: none;
         }
-        .btn-add:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+        .btn-add:hover, .cart-btn:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+        .cart-btn { background-color: #2c3e50; position: relative; }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.8rem;
+        }
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -79,7 +96,19 @@
             justify-content: space-between;
         }
         .menu-info h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
-        .menu-info .price { font-size: 1.1rem; color: var(--primary); font-weight: bold; }
+        .menu-info .price { font-size: 1.1rem; color: var(--primary); font-weight: bold; margin-bottom: 1rem; }
+        .btn-add-cart {
+            background-color: var(--dark);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-add-cart:hover { background-color: var(--primary);
+        }
         
         /* Modal Styling */
         .modal {
@@ -120,8 +149,46 @@
         }
         .btn-submit { background-color: var(--primary); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
         .btn-cancel { background-color: #ccc; color: var(--dark); border: none; padding: 0.7rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .btn-submit:hover { background-color: var(--primary-dark); }
-        .btn-cancel:hover { background-color: #b3b3b3; }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+            z-index: 1100;
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.active { left: 0; }
+        .cart-header {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #ddd;
+            background: #f9f9f9;
+        }
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
     </style>
 </head>
 <body>
@@ -133,7 +200,13 @@
     <div class="container">
         <div class="actions-bar">
             <h2>قائمة الطعام المميزة</h2>
-            <button class="btn-add" id="openModalBtn"><i class="fa-solid fa-plus"></i> إضافة صنف جديد</button>
+            <div class="header-btns">
+                <button class="cart-btn" id="openCartBtn">
+                    <i class="fa-solid fa-shopping-cart"></i> سلة المشتريات
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="btn-add" id="openModalBtn"><i class="fa-solid fa-plus"></i> إضافة صنف جديد</button>
+            </div>
         </div>
 
         <div class="menu-grid" id="menuGrid">
@@ -141,7 +214,7 @@
         </div>
     </div>
 
-    <!-- النافذة المنبثقة Modal -->
+    <!-- نافذة إضافة صنف Modal -->
     <div class="modal" id="itemModal">
         <div class="modal-content">
             <h2>إضافة صنف جديد للقائمة</h2>
@@ -163,6 +236,24 @@
                     <button type="submit" class="btn-submit">حفظ الصنف</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- قائمة السلة الجانبية -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button id="closeCartBtn" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartItemsList">
+            <p style="text-align:center; color:#777;">السلة فارغة</p>
+        </div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:bold;">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0.00 ريال</span>
+            </div>
+            <button class="btn-submit" style="width:100%; text-align:center;">إتمام الطلب</button>
         </div>
     </div>
 
