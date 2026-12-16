@@ -3,55 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مطعم النكهة الراقية | نظام الطلبات</title>
+    <title>متجر البرمجة - النظام المتكامل</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen">
-    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-lg">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="bg-amber-500 p-2 rounded-xl text-slate-900 font-bold text-xl"><i class="fa-solid fa-utensils"></i></div>
-                <div>
-                    <h1 class="text-xl font-black text-amber-400">مطعم النكهة الراقية</h1>
-                    <p class="text-xs text-slate-400">تجربة طعام فاخرة واستثنائية</p>
-                </div>
+<body class="bg-gray-50 font-sans">
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-600">متجر البرمجة</h1>
+            <div class="flex items-center gap-4">
+                <button onclick="openAddProductModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">إضافة منتج</button>
+                <button onclick="toggleCartModal()" class="relative bg-gray-100 p-2 rounded-full hover:bg-gray-200 transition">🛒 <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">0</span></button>
             </div>
-            <button id="cart-btn" class="relative bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow-md">
-                <i class="fa-solid fa-cart-shopping"></i> السلة
-                <span id="cart-count" class="absolute -top-2 -right-2 bg-rose-600 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold border-2 border-slate-800">0</span>
-            </button>
         </div>
     </header>
-
-    <main class="container mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2">
-            <div class="mb-6 flex items-center justify-between">
-                <h2 class="text-2xl font-bold text-white border-r-4 border-amber-500 pr-3">قائمة الطعام الفاخرة</h2>
-            </div>
-            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- يتم تعبئتها ديناميكياً -->
-            </div>
-        </div>
-
-        <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl h-fit sticky top-24">
-            <h2 class="text-xl font-bold mb-4 text-amber-400 border-b border-slate-700 pb-3 flex items-center gap-2">
-                <i class="fa-solid fa-receipt"></i> سلة الطلبات
-            </h2>
-            <div id="cart-items" class="space-y-4 mb-6 max-h-72 overflow-y-auto pr-1">
-                <p class="text-slate-400 text-center py-6 text-sm">السلة فارغة حالياً، اختر أطباقك المفضلة</p>
-            </div>
-            <div class="border-t border-slate-700 pt-4 space-y-3">
-                <div class="flex justify-between font-bold text-lg">
-                    <span class="text-slate-300">المجموع الإجمالي:</span>
-                    <span id="cart-total" class="text-amber-400 font-black">0.00 ج.م</span>
-                </div>
-                <button id="checkout-btn" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 py-3.5 rounded-xl font-black transition shadow-lg">تأكيد وإتمام الطلب</button>
-            </div>
-        </div>
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <h2 class="text-xl font-semibold mb-6 text-gray-800">قائمة المنتجات المتاحة</h2>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
     </main>
-    <script src="script.js"></script>
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 hidden z-50 flex justify-end">
+        <div class="bg-white w-full max-w-md h-full p-6 flex flex-col shadow-xl">
+            <div class="flex justify-between items-center border-b pb-4">
+                <h3 class="text-lg font-bold">سلة الشراء</h3>
+                <button onclick="toggleCartModal()" class="text-gray-500 hover:text-black">✕</button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto py-4 space-y-4"></div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between font-bold text-lg mb-4"><span>الإجمالي:</span><span id="cart-total">0.00 ج.م</span></div>
+                <button onclick="proceedToCheckout()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+    <div id="add-product-modal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md p-6 rounded-xl shadow-xl">
+            <h3 class="text-lg font-bold mb-4">إضافة منتج جديد</h3>
+            <form onsubmit="handleAddProduct(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium text-gray-700">اسم المنتج</label><input type="text" id="p-name" required class="mt-1 w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium text-gray-700">السعر (ج.م)</label><input type="number" id="p-price" required class="mt-1 w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium text-gray-700">رابط الصورة</label><input type="url" id="p-image" required class="mt-1 w-full border rounded-lg p-2"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="openAddProductModal()" class="px-4 py-2 border rounded-lg">إلغاء</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">حفظ المنتج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
 </body>
 </html>
