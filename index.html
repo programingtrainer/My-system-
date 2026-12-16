@@ -133,7 +133,7 @@
         .modal-content h2 { margin-bottom: 1.5rem; color: var(--dark); font-size: 1.5rem; text-align: center; }
         .form-group { margin-bottom: 1.2rem; }
         .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
-        .form-group input, .form-group select, .form-group textarea {
+        .form-group input {
             width: 100%;
             padding: 0.75rem;
             border: 1px solid #ddd;
@@ -238,41 +238,6 @@
         </div>
     </div>
 
-    <!-- نافذة إتمام الطلب Checkout Modal -->
-    <div class="modal" id="checkoutModal">
-        <div class="modal-content">
-            <h2>إتمام الطلب</h2>
-            <form id="checkoutForm">
-                <div class="form-group">
-                    <label for="customerName">الاسم الكامل</label>
-                    <input type="text" id="customerName" required placeholder="أدخل اسمك الكريم">
-                </div>
-                <div class="form-group">
-                    <label for="customerPhone">رقم الجوال</label>
-                    <input type="tel" id="customerPhone" required placeholder="05xxxxxxxx">
-                </div>
-                <div class="form-group">
-                    <label for="customerAddress">عنوان التوصيل</label>
-                    <textarea id="customerAddress" rows="3" required placeholder="المدينة، الحي، الشارع، رقم المبنى..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="paymentMethod">طريقة الدفع</label>
-                    <select id="paymentMethod">
-                        <option value="cash">الدفع عند الاستلام (كاش)</option>
-                        <option value="card">بطاقة ائتمانية / شبكة</option>
-                    </select>
-                </div>
-                <div style="margin: 1rem 0; font-weight: bold; text-align: center; color: var(--primary);" id="checkoutTotalDisplay">
-                    الإجمالي الكلي: 0.00 ريال
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn-cancel" id="closeCheckoutBtn">رجوع</button>
-                    <button type="submit" class="btn-submit">تأكيد الطلب الآن</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- قائمة السلة الجانبية -->
     <div class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
@@ -287,7 +252,7 @@
                 <span>الإجمالي:</span>
                 <span id="cartTotal">0.00 ريال</span>
             </div>
-            <button class="btn-submit" id="checkoutBtn" style="width:100%; text-align:center;">إتمام الطلب</button>
+            <button class="btn-submit" style="width:100%; text-align:center;">إتمام الطلب</button>
         </div>
     </div>
 

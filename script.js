@@ -37,12 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartItemsList = document.getElementById('cartItemsList');
     const cartCount = document.getElementById('cartCount');
     const cartTotal = document.getElementById('cartTotal');
-    
-    const checkoutBtn = document.getElementById('checkoutBtn');
-    const checkoutModal = document.getElementById('checkoutModal');
-    const closeCheckoutBtn = document.getElementById('closeCheckoutBtn');
-    const checkoutForm = document.getElementById('checkoutForm');
-    const checkoutTotalDisplay = document.getElementById('checkoutTotalDisplay');
 
     function renderMenu() {
         if (!menuGrid) return;
@@ -86,10 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function saveCart() {
         localStorage.setItem('restaurant_cart', JSON.stringify(cart));
-    }
-
-    function calculateTotal() {
-        return cart.reduce((sum, item) => sum + Number(item.price), 0);
     }
 
     function updateCartUI() {
@@ -148,57 +138,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (checkoutBtn && checkoutModal) {
-        checkoutBtn.addEventListener('click', () => {
-            if (cart.length === 0) {
-                alert('السلة فارغة، يرجى إضافة أصناف أولاً.');
-                return;
-            }
-            cartDrawer.classList.remove('active');
-            if (checkoutTotalDisplay) {
-                checkoutTotalDisplay.textContent = 'الإجمالي الكلي: ' + calculateTotal().toFixed(2) + ' ريال';
-            }
-            checkoutModal.classList.add('active');
-        });
-    }
-
-    if (closeCheckoutBtn && checkoutModal) {
-        closeCheckoutBtn.addEventListener('click', () => {
-            checkoutModal.classList.remove('active');
-        });
-    }
-
-    if (checkoutForm) {
-        checkoutForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('customerName').value.trim();
-            const phone = document.getElementById('customerPhone').value.trim();
-            const address = document.getElementById('customerAddress').value.trim();
-            const payment = document.getElementById('paymentMethod').value;
-
-            if (name && phone && address) {
-                alert(`تم استلام طلبك بنجاح يا ${name}! سنقوم بالتوصيل قريباً.`);
-                cart = [];
-                saveCart();
-                updateCartUI();
-                checkoutForm.reset();
-                checkoutModal.classList.remove('active');
-            }
-        });
-    }
-
     if (itemModal) {
         itemModal.addEventListener('click', (e) => {
             if (e.target === itemModal) {
                 itemModal.classList.remove('active');
-            }
-        });
-    }
-
-    if (checkoutModal) {
-        checkoutModal.addEventListener('click', (e) => {
-            if (e.target === checkoutModal) {
-                checkoutModal.classList.remove('active');
             }
         });
     }
@@ -208,6 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const imageUrl = document.getElementById('imageUrl').value.trim();
             const name = document.getElementById('itemName').value.trim();
+            const price = parseFloat(document.getElementById('item-price') ? document.getElementById('item-price').value : document.getElementById('itemName').value);
+
+            // fixed correct field lookup
             const priceInput = document.getElementById('itemPrice');
             const priceVal = priceInput ? parseFloat(priceInput.value) : 0;
 
