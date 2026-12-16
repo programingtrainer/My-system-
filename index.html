@@ -1,88 +1,42 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir
+="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مطعم النخبة - نظام إدارة الطلبات</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>مطعم الذوق الرفيع - قائمة الطعام المحدثة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body>
-    <header class="header">
-        <div class="container nav-container">
-            <a href="#" class="logo"><i class="fa-solid fa-utensils"></i> مطعم النخبة</a>
-            <nav class="nav-menu">
-                <a href="#menu" class="nav-link">القائمة</a>
-                <a href="#about" class="nav-link">من نحن</a>
-                <a href="#contact" class="nav-link">اتصل بنا</a>
+<body class="bg-gray-50 text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-amber-600">مطعم الذوق الرفيع</h1>
+            <nav class="space-x-4 space-x-reverse text-sm font-semibold">
+                <a href="#menu" class="hover:text-amber-600">القائمة</a>
+                <a href="#about" class="hover:text-amber-600">من نحن</a>
             </nav>
-            <div class="cart-btn" id="cartToggle">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span class="cart-badge" id="cartCount">0</span>
-            </div>
         </div>
     </header>
-    <section class="hero">
-        <div class="container hero-content">
-            <h1>أهلاً بك في مطعم النخبة</h1>
-            <p>تلذذ بأشهى الأطباق الشرقية والغربية المحضرة بكل حب وعناية خصيصاً لك.</p>
-            <a href="#menu" class="btn btn-primary">استعرض القائمة</a>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <section class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-3">اكتشف أصنافنا الجديدة الشهية</h2>
+            <p class="text-gray-600 max-w-xl mx-auto">أضفنا تشكيلة واسعة من المقبلات والأطباق الرئيسية والحلويات والمشروبات خصيصاً لك.</p>
+        </section>
+
+        <div class="flex justify-center gap-2 mb-8 overflow-x-auto pb-2" id="category-filters">
+            <button onclick="filterMenu('all')" class="px-5 py-2 rounded-full bg-amber-600 text-white font-semibold transition shadow-sm">الكل</button>
+            <button onclick="filterMenu('appetizers')" class="px-5 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 font-semibold transition">مقبلات</button>
+            <button onclick="filterMenu('mains')" class="px-5 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 font-semibold transition">أطباق رئيسية</button>
+            <button onclick="filterMenu('desserts')" class="px-5 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 font-semibold transition">حلويات</button>
+            <button onclick="filterMenu('drinks')" class="px-5 py-2 rounded-full bg-white border border-gray-200 hover:bg-gray-100 font-semibold transition">مشروبات</button>
         </div>
-    </section>
-    <section id="menu" class="menu-section container">
-        <h2 class="section-title">قائمة الطعام</h2>
-        <div class="menu-grid" id="menuGrid">
-            <div class="menu-item">
-                <div class="item-img"><i class="fa-solid fa-burger"></i></div>
-                <div class="item-info">
-                    <h3>برجر النخبة الخاص</h3>
-                    <p>لحم بقرى طازج مع جبن شيدر وصوص خاص</p>
-                    <span class="price">120 ج.م</span>
-                    <button class="btn btn-sm btn-primary add-to-cart" data-name="برجر النخبة الخاص" data-price="120">أضف للسلة</button>
-                </div>
-            </div>
-            <div class="menu-item">
-                <div class="item-img"><i class="fa-solid fa-pizza-slice"></i></div>
-                <div class="item-info">
-                    <h3>بيتزا مارجريتا</h3>
-                    <p>جبن موتزاريلا، صوص طماطم ريحان طازج</p>
-                    <span class="price">95 ج.م</span>
-                    <button class="btn btn-sm btn-primary add-to-cart" data-name="بيتزا مارجريتا" data-price="95">أضف للسلة</button>
-                </div>
-            </div>
-            <div class="menu-item">
-                <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
-                <div class="item-info">
-                    <h3>مندي لحم</h3>
-                    <p>لحم طري مع أرز بسمتي وبهارات عربية أصيلة</p>
-                    <span class="price">180 ج.م</span>
-                    <button class="btn btn-sm btn-primary add-to-cart" data-name="مندي لحم" data-price="180">أضف للسلة</button>
-                </div>
-            </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         </div>
-    </section>
-    <div class="cart-sidebar" id="cartSidebar">
-        <div class="cart-header">
-            <h3>سلة الطلبات</h3>
-            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <p class="empty-cart">السلة فارغة حالياً</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>المجموع الكلي:</span>
-                <span id="cartTotal">0.00 ج.م</span>
-            </div>
-            <button class="btn btn-primary checkout-btn" id="checkoutBtn">إتمام الطلب</button>
-        </div>
-    </div>
-    <div class="overlay" id="overlay"></div>
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 مطعم النخبة. جميع الحقوق محفوظة.</p>
-        </div>
-    </footer>
+    </main>
     <script src="app.js"></script>
 </body>
 </html>
