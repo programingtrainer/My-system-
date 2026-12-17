@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <h2>لوحة التحكم</h2>
+            <ul>
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#orders">الطلبات</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>إدارة النظام</h1>
+            </header>
+            <section id="dashboard">
+                <div class="stats">
+                    <div class="card"><h3>إجمالي المنتجات</h3><p id="total-products">0</p></div>
+                    <div class="card"><h3>إجمالي الطلبات</h3><p id="total-orders">0</p></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
