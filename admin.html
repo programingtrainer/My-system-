@@ -3,48 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم الإدارية المتكاملة</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>لوحة التحكم الإدارية الاحترافية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { background-color: #f8f9fa; font-family: 'Cairo', sans-serif; }
-        .sidebar { min-height: 100vh; background: #212529; color: #fff; }
-        .sidebar .nav-link { color: #adb5bd; margin-bottom: 5px; border-radius: 5px; }
-        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #0d6efd; color: #fff; }
-        .card-stat { border-right: 4px solid #0d6efd; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Cairo', sans-serif; }</style>
 </head>
-<body>
-    <div class="container-fluid">
-        <div class="row">
-            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
-                <h4 class="text-center py-3"><i class="fas fa-shield-alt"></i> الإدارة العليا</h4>
-                <ul class="nav flex-column">
-                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-users"></i> إدارة المستخدمين</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-cogs"></i> الإعدادات</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-sign-out-alt"></i> العودة للنظام</a></li>
-                </ul>
-            </nav>
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
-                <h2>لوحة التحكم الإدارية المتكاملة</h2>
-                <hr>
-                <div class="row g-3 mb-4">
-                    <div class="col-md-4"><div class="card p-3 card-stat shadow-sm"><h5>المستخدمون</h5><h3 id="userCount">0</h3></div></div>
-                    <div class="col-md-4"><div class="card p-3 card-stat shadow-sm" style="border-color: #198754;"><h5>النشاط</h5><h3>نشط</h3></div></div>
-                    <div class="col-md-4"><div class="card p-3 card-stat shadow-sm" style="border-color: #ffc107;"><h5>الطلبات المعلقة</h5><h3>0</h3></div></div>
-                </div>
-                <div class="card shadow-sm p-4">
-                    <h4>الإدارة السريعة</h4>
-                    <p class="text-muted">تحكم كامل في إعدادات المنصة، المستخدمين، والصلاحيات بسهولة تامة.</p>
-                    <button class="btn btn-primary" onclick="alert('تم تحديث البيانات بنجاح!')">حفظ التغييرات</button>
-                </div>
-            </main>
+<body class="bg-slate-950 text-slate-100 flex h-screen overflow-hidden">
+    <aside class="w-64 bg-slate-900 border-l border-slate-800 flex flex-col">
+        <div class="h-16 flex items-center justify-center border-b border-slate-800 px-4">
+            <h1 class="text-xl font-bold text-blue-500 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i> الإدارة العليا
+            </h1>
         </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.getElementById('userCount').innerText = localStorage.getItem('userCount') || '15';
-    </script>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold"><i class="fa-solid fa-chart-pie w-5"></i> نظرة عامة</a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-users-gear w-5"></i> المستخدمين</a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-server w-5"></i> الخوادم والنظام</a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-shield-cat w-5"></i> الأمان والحماية</a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white"><i class="fa-solid fa-sliders w-5"></i> الإعدادات</a>
+        </nav>
+    </aside>
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <header class="h-16 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-6">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-arrow-right"></i> العودة للرئيسية
+                </a>
+                <h2 class="text-lg font-bold">لوحة التحكم الشاملة</h2>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold rounded-full">النظام يعمل بكفاءة</span>
+            </div>
+        </header>
+        <div class="p-6 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+                    <p class="text-slate-400 text-sm">إجمالي المستخدمين</p>
+                    <h3 class="text-2xl font-bold mt-2">24,592</h3>
+                    <span class="text-emerald-400 text-xs mt-1 block">+12% هذا الشهر</span>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+                    <p class="text-slate-400 text-sm">الطلبات النشطة</p>
+                    <h3 class="text-2xl font-bold mt-2">1,420</h3>
+                    <span class="text-emerald-400 text-xs mt-1 block">+5% عن أمس</span>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+                    <p class="text-slate-400 text-sm">استهلاك الخادم</p>
+                    <h3 class="text-2xl font-bold mt-2">42%</h3>
+                    <span class="text-blue-400 text-xs mt-1 block">مستقر تماماً</span>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+                    <p class="text-slate-400 text-sm">التنبيهات الأمنية</p>
+                    <h3 class="text-2xl font-bold mt-2">0</h3>
+                    <span class="text-emerald-400 text-xs mt-1 block">آمن تماماً</span>
+                </div>
+            </div>
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <h3 class="text-lg font-bold mb-4">إدارة العمليات السريعة</h3>
+                <p class="text-slate-400 text-sm mb-4">لوحة تحكم احترافية متكاملة لجميع صلاحيات المدير.</p>
+                <button onclick="alert('تم تحديث البيانات بنجاح')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl font-semibold transition-all">تحديث النظام الآن</button>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
